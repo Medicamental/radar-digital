@@ -227,10 +227,213 @@ async function handlePlanilhas(request, env, url) {
   return json({ error: 'Não encontrado' }, 404);
 }
 
+/* ------------------------------------------------------------------ v2 (2026-12-08)
+   Campanha -> disparos. A Manu monta as campanhas (v2:config); a VM le o Krolik e o BI e grava
+   os numeros (v2:dados) e a planilha de quem comprou (v2:compradores:<id>), a cada 15 minutos.
+   Enquanto a VM nao recalcula uma campanha alterada, os numeros sao a soma da previa dos disparos. */
+
+const V2_CONFIG = 'v2:config';
+const V2_DADOS = 'v2:dados';
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+const assinatura = c => [[...(c.disparos || [])].sort().join(','), c.inicio || '', c.fim || ''].join('|');
+const somar = (alvo, origem) => { for (const [k, v] of Object.entries(origem || {})) alvo[k] = (alvo[k] || 0) + (Number(v) || 0); return alvo; };
+const ordenarPorValor = obj => Object.entries(obj || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+// lamina de campanha do historico tambem e a do registro antigo (index:campanhas): nunca apagar
+const doHistorico = c => String(c.origem || '').startsWith('historico');
+// nomes parecidos (o Krolik as vezes muda a grafia: VITRINE ON x VITRINI ON): coeficiente de Dice por pares de letras
+const parecido = (a, b) => {
+  if (a === b) return 1;
+  const pares = s => { const m = new Map(); for (let i = 0; i < s.length - 1; i++) { const p = s.slice(i, i + 2); m.set(p, (m.get(p) || 0) + 1); } return m; };
+  const pa = pares(a), pb = pares(b);
+  let comum = 0, na = 0, nb = 0;
+  for (const v of pa.values()) na += v;
+  for (const v of pb.values()) nb += v;
+  for (const [p, v] of pa) comum += Math.min(v, pb.get(p) || 0);
+  return na + nb ? (2 * comum) / (na + nb) : 0;
+};
+const baseDe = chave => String(chave).split('|').slice(1).join('|');
+
+async function lerConfig(env) {
+  return (await env.CAMPANHAS.get(V2_CONFIG, 'json')) || { versao: 1, campanhas: [], ignorados: [], manuais: {} };
+}
+
+function montarV2(config, dados) {
+  const D = dados || { disparos: {}, campanhas: {} };
+  const manuais = config.manuais || {};
+  const usados = new Set();
+  const campanhas = (config.campanhas || []).map(c => {
+    const calc = D.campanhas && D.campanhas[c.id];
+    const atual = Boolean(calc && calc.assinatura === assinatura(c));
+    const disparos = (c.disparos || []).map(k => {
+      usados.add(k);
+      if (manuais[k]) {
+        const m = manuais[k];
+        return { chave: k, manual: true, nome: m.nome, data: m.data, enviados: m.enviados, abriram: m.abriram,
+          positivacao: m.positivacao, venda: m.venda, ufs: {}, status: {} };
+      }
+      const r = D.disparos && D.disparos[k];
+      if (!r) return { chave: k, nome: baseDe(k), data: String(k).slice(0, 10), enviados: 0, status: {}, ufs: {}, semDados: true };
+      const p = atual ? (calc.porDisparo || {})[k] : r.previa;
+      return { chave: k, nome: r.nome, data: r.data, hora: r.hora, agendamentos: r.agendamentos, enviados: r.enviados,
+        status: r.status, ufs: r.ufs, positivacao: p ? p.positivacao : null, venda: p ? p.venda : null, pedidos: p ? p.pedidos : null };
+    }).sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
+
+    let t;
+    if (atual) {
+      t = { enviados: calc.enviados, abriram: calc.abriram, status: calc.status, ufs: calc.ufs, clusters: calc.clusters,
+        venda: calc.totais.venda, positivacao: calc.totais.positivacao, pedidos: calc.totais.pedidos, clientes: calc.clientes,
+        vendaUfs: calc.vendaUfs, vendaClusters: calc.vendaClusters };
+    } else {
+      t = { enviados: 0, abriram: 0, status: {}, ufs: {}, clusters: {}, venda: 0, positivacao: 0, pedidos: 0, clientes: null };
+      for (const d of disparos) {
+        t.enviados += Number(d.enviados) || 0;
+        t.abriram += d.manual ? (Number(d.abriram) || 0) : (Number(d.status.lido) || 0) + (Number(d.status.respondeu) || 0);
+        somar(t.status, d.status); somar(t.ufs, d.ufs);
+        const r = !d.manual && D.disparos[d.chave];
+        if (r) somar(t.clusters, r.clusters);
+        t.venda += Number(d.venda) || 0; t.positivacao += Number(d.positivacao) || 0; t.pedidos += Number(d.pedidos) || 0;
+      }
+    }
+    const ufs = ordenarPorValor(t.ufs);
+    return {
+      id: c.id, nome: c.nome, canal: 'Web', data: c.inicio, inicio: c.inicio, vigencia: c.fim,
+      estado: ufs.join(' / ') || '—', cluster: ordenarPorValor(t.clusters).filter(k => k !== 'Não identificado').join(', '),
+      enviados: t.enviados, abriram: t.abriram, vendaGerada: Math.round(t.venda * 100) / 100, positivacao: t.positivacao,
+      pedidos: t.pedidos, clientes: t.clientes, status: t.status, ufs: t.ufs, clusters: t.clusters,
+      vendaUfs: t.vendaUfs || null, vendaClusters: t.vendaClusters || null, disparos,
+      imagemId: c.imagemId || null,
+      planilhaId: atual && calc.compradores ? 'comp:' + c.id : null, planilhaNome: 'Clientes que compraram',
+      planilhaLinhas: atual ? calc.compradores : 0, calculando: !atual, origem: c.origem || 'manu',
+      criadoEm: c.criadoEm, atualizadoEm: c.atualizadoEm,
+    };
+  });
+
+  const ignorados = new Set(config.ignorados || []);
+  const sugerir = r => {
+    const base = baseDe(r.chave);
+    let melhor = null;
+    for (const c of config.campanhas || []) {
+      const mesmoNome = (c.disparos || []).some(k => parecido(baseDe(k), base) >= 0.75);
+      const dentro = c.inicio <= r.data && r.data <= c.fim;
+      const perto = mesmoNome && (Date.parse(r.data) - Date.parse(c.fim)) / 864e5 <= 10 && r.data >= c.inicio;
+      if ((dentro || perto) && (!melhor || c.inicio > melhor.inicio)) melhor = c;
+    }
+    return melhor ? { id: melhor.id, nome: melhor.nome } : null;
+  };
+  const pendentes = [], ignoradosLista = [];
+  for (const [k, r] of Object.entries(D.disparos || {})) {
+    if (usados.has(k)) continue;
+    const item = { chave: k, nome: r.nome, data: r.data, hora: r.hora, agendamentos: r.agendamentos, enviados: r.enviados,
+      status: r.status, ufs: r.ufs, previa: r.previa || null };
+    if (ignorados.has(k)) ignoradosLista.push(item);
+    else pendentes.push({ ...item, sugestao: sugerir(r) });
+  }
+  const porData = (a, b) => (b.data + (b.hora || '')).localeCompare(a.data + (a.hora || ''));
+  return { campanhas: campanhas.sort((a, b) => (b.inicio || '').localeCompare(a.inicio || '')),
+    pendentes: pendentes.sort(porData), ignorados: ignoradosLista.sort(porData),
+    vendaAte: D.vendaAte || null, geradoEm: D.geradoEm || null, custoPorEnvio: 0.04 };
+}
+
+function campanhaDoCorpo(body, dados, manuais) {
+  const nome = String(body.nome || '').trim().slice(0, 120);
+  let inicio = String(body.inicio || ''), fim = String(body.fim || '');
+  if (!nome) return { error: 'Dê um nome para a campanha.' };
+  if (!ISO.test(inicio) || !ISO.test(fim)) return { error: 'Informe o início e o fim da vigência.' };
+  if (fim < inicio) return { error: 'O fim da vigência não pode ser antes do início.' };
+  const disparos = [...new Set((Array.isArray(body.disparos) ? body.disparos : []).map(String))].slice(0, 200);
+  // a vigencia sempre cobre os dias dos disparos ligados
+  for (const k of disparos) {
+    const d = (dados && dados.disparos && dados.disparos[k] && dados.disparos[k].data) || (manuais[k] && manuais[k].data);
+    if (d && d < inicio) inicio = d;
+    if (d && d > fim) fim = d;
+  }
+  return { campanha: { nome, inicio, fim, disparos, imagemId: body.imagemId ? String(body.imagemId) : null } };
+}
+
+async function handleV2(request, env, url) {
+  const parts = url.pathname.split('/').filter(Boolean); // ['api','v2', recurso, id]
+  const recurso = parts[2] || '';
+  const id = parts[3];
+
+  if (request.method === 'GET' && !recurso) {
+    const [config, dados] = await Promise.all([lerConfig(env), env.CAMPANHAS.get(V2_DADOS, 'json')]);
+    return json(montarV2(config, dados));
+  }
+
+  let body = {};
+  if (request.method !== 'DELETE') {
+    try { body = await request.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
+  }
+  const config = await lerConfig(env);
+  config.campanhas = config.campanhas || [];
+  config.ignorados = config.ignorados || [];
+  const agora = new Date().toISOString();
+  const tirarDosOutros = (chaves, menosId) => {
+    const s = new Set(chaves);
+    for (const c of config.campanhas) if (c.id !== menosId) c.disparos = (c.disparos || []).filter(k => !s.has(k));
+    config.ignorados = config.ignorados.filter(k => !s.has(k));
+  };
+  const salvar = async () => { config.atualizadoEm = agora; await env.CAMPANHAS.put(V2_CONFIG, JSON.stringify(config)); };
+
+  if (recurso === 'campanhas' && (request.method === 'POST' || request.method === 'PUT')) {
+    const dados = await env.CAMPANHAS.get(V2_DADOS, 'json');
+    const { campanha, error } = campanhaDoCorpo(body, dados, config.manuais || {});
+    if (error) return json({ error }, 400);
+    if (request.method === 'POST' && !id) {
+      const nova = { id: crypto.randomUUID(), ...campanha, origem: 'manu', criadoEm: agora, atualizadoEm: agora };
+      tirarDosOutros(nova.disparos, nova.id);
+      config.campanhas.push(nova);
+      await salvar();
+      return json({ id: nova.id }, 201);
+    }
+    const atual = config.campanhas.find(c => c.id === id);
+    if (!atual) return json({ error: 'Campanha não encontrada' }, 404);
+    if (atual.imagemId && atual.imagemId !== campanha.imagemId && !doHistorico(atual)) await env.CAMPANHAS.delete('imagem:' + atual.imagemId).catch(() => {});
+    Object.assign(atual, campanha, { atualizadoEm: agora });
+    tirarDosOutros(atual.disparos, atual.id);
+    await salvar();
+    return json({ id });
+  }
+
+  if (recurso === 'campanhas' && request.method === 'DELETE' && id) {
+    const atual = config.campanhas.find(c => c.id === id);
+    if (!atual) return json({ ok: true });
+    if (atual.imagemId && !doHistorico(atual)) await env.CAMPANHAS.delete('imagem:' + atual.imagemId).catch(() => {});
+    config.campanhas = config.campanhas.filter(c => c.id !== id);
+    await salvar();
+    await env.CAMPANHAS.delete('v2:compradores:' + id).catch(() => {});
+    return json({ ok: true });
+  }
+
+  if (recurso === 'ignorar' && request.method === 'POST') {
+    const chaves = (Array.isArray(body.chaves) ? body.chaves : []).map(String);
+    if (!chaves.length) return json({ error: 'Nenhum disparo informado' }, 400);
+    const s = new Set(config.ignorados);
+    if (body.ignorar === false) chaves.forEach(k => s.delete(k));
+    else { tirarDosOutros(chaves, null); chaves.forEach(k => s.add(k)); }
+    config.ignorados = [...s];
+    await salvar();
+    return json({ ok: true });
+  }
+
+  return json({ error: 'Não encontrado' }, 404);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
+      if (url.pathname.startsWith('/api/v2')) {
+        return await handleV2(request, env, url);
+      }
+      const caminho = decodeURIComponent(url.pathname);
+      if (caminho.startsWith('/api/planilhas/comp:')) {
+        const cid = caminho.slice('/api/planilhas/comp:'.length);
+        const value = await env.CAMPANHAS.get('v2:compradores:' + cid);
+        if (!value) return json({ error: 'Planilha não encontrada' }, 404);
+        return new Response(value, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+      }
       if (url.pathname.startsWith('/api/planilhas')) {
         return await handlePlanilhas(request, env, url);
       }

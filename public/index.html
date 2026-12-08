@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Radar Digital</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Resultados dos disparos de promoção B2list e Web: cobertura, abertura, custo, positivação e ROI.">
+<meta name="description" content="Campanhas de promoção da Web no WhatsApp: envios, interação, venda, positivação e ROI, calculados sozinhos pelo Krolik e pelo BI.">
 <meta name="theme-color" content="#08090d">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1147,6 +1147,59 @@
       scroll-behavior: auto !important;
     }
   }
+
+  /* ---------- campanha -> disparos (2026-12-08) ---------- */
+  .inbox-list{ display: flex; flex-direction: column; }
+  .ib-row{ display: grid; grid-template-columns: 22px 58px minmax(0,1fr) 92px 120px 118px minmax(0,auto); gap: 14px; align-items: center; padding: 10px 8px; border-bottom: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: background .15s; }
+  .ib-row:last-child{ border-bottom: 0; }
+  .ib-row:hover{ background: rgba(255,255,255,.03); }
+  .ib-row.is-sel{ background: var(--accent-dim); }
+  .ib-check, .dc-row input{ width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .ib-date{ display: flex; flex-direction: column; font-family: var(--font-mono); font-size: .8rem; color: var(--text-soft); }
+  .ib-date small, .ib-name small, .ib-num small{ font-family: var(--font-body); font-size: .66rem; color: var(--text-dim); }
+  .ib-name{ display: flex; flex-direction: column; min-width: 0; }
+  .ib-name b{ font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ib-num{ display: flex; flex-direction: column; text-align: right; }
+  .ib-num b{ font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ib-act{ display: flex; justify-content: flex-end; min-width: 0; }
+  .ib-act .btn{ max-width: 280px; }
+  .ib-act .btn span{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .inbox-actions{ position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid var(--accent-line); border-radius: 10px; background: var(--panel-2); box-shadow: var(--shadow-lg); }
+  .inbox-sel{ margin-right: auto; font-size: .8rem; font-weight: 600; }
+  .inbox-add{ display: flex; gap: 6px; align-items: center; }
+  .inbox-add .control{ height: 32px; max-width: 300px; font-size: .78rem; }
+  .inbox-ignorados{ margin-top: 12px; }
+  .inbox-ignorados summary{ padding: 6px 0; font-size: .76rem; color: var(--text-dim); cursor: pointer; }
+  .inbox-ignorados summary:hover{ color: var(--text); }
+  .inbox-ignorados .ib-row{ cursor: default; }
+  .inbox-ignorados .ib-row:hover{ background: transparent; }
+
+  .disp-check{ display: flex; flex-direction: column; max-height: 340px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .dc-row{ display: grid; grid-template-columns: 16px 74px minmax(0,1fr) auto 86px; gap: 12px; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: .8rem; cursor: pointer; transition: background .15s; }
+  .dc-row:hover{ background: rgba(255,255,255,.03); }
+  .dc-row:has(input:checked){ background: var(--accent-dim); }
+  .dc-date{ font-family: var(--font-mono); color: var(--text-soft); }
+  .dc-name{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dc-from{ margin-left: 6px; font-size: .68rem; color: var(--text-dim); }
+  .dc-num{ font-family: var(--font-mono); font-size: .74rem; color: var(--text-dim); text-align: right; white-space: nowrap; }
+  .dc-more{ padding: 10px 12px; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: .76rem; text-align: left; cursor: pointer; }
+  .dc-more:hover{ color: var(--accent-hover); text-decoration: underline; }
+
+  .dt-note{ margin: 0 0 14px; font-size: .74rem; color: var(--text-dim); }
+  .dt-sec + .dt-sec, .dt-sec + .dt-grid, .dt-grid + .dt-sec{ margin-top: 18px; }
+  .dt-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .details-head.dt-head{ justify-content: space-between; align-items: center; }
+  .dt-dim{ font-size: .9em; color: var(--text-dim); }
+  .tag-calc{ border: 1px dashed var(--amber); color: var(--amber); }
+  @media (max-width: 860px){
+    .ib-row{ display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .ib-name{ flex: 1 1 55%; }
+    .ib-num{ text-align: left; }
+    .ib-act{ flex-basis: 100%; justify-content: flex-start; }
+    .dt-grid{ grid-template-columns: 1fr; }
+    .dc-row{ grid-template-columns: 16px 58px minmax(0,1fr); }
+    .dc-row .dc-num{ display: none; }
+  }
 </style>
   <script src="https://radares.medicamental.com.br/presenca.js" data-sistema="radar-digital" defer></script>
 </head>
@@ -1158,7 +1211,7 @@
       <img class="brand-mark" src="favicon.png" alt="" width="52" height="52">
       <div class="brand-text">
         <span class="brand-name">Radar Digital</span>
-        <span class="brand-sub">B2list &amp; Web · disparos de promoção</span>
+        <span class="brand-sub">Web · campanhas de promoção no WhatsApp</span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1173,9 +1226,34 @@
 
 <main id="main">
   <div class="page-heading">
-    <h1>Disparos registrados</h1>
-    <p>Um registro por disparo: cobertura, abertura e retorno de venda frente ao custo de envio.</p>
+    <h1>Campanhas</h1>
+    <p>Cada campanha junta os disparos feitos no Krolik. Envios, venda e positivação entram sozinhos: a venda conta os pedidos na Web de quem recebeu, do dia do primeiro disparo até o fim da vigência.</p>
   </div>
+
+  <section class="panel inbox-panel" id="inbox" aria-labelledby="inbox-title" hidden>
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" id="inbox-title">Disparos novos do Krolik</h2>
+        <p class="panel-hint">Diga de qual campanha é cada disparo. Envios, venda e positivação entram sozinhos depois.</p>
+      </div>
+      <span class="scope-chip is-scoped" id="inbox-count"></span>
+    </div>
+    <div class="inbox-list" id="inbox-list"></div>
+    <div class="inbox-actions" id="inbox-actions" hidden>
+      <span class="inbox-sel" id="inbox-sel"></span>
+      <button type="button" class="btn btn-primary btn-sm" id="inbox-nova">Nova campanha com os marcados</button>
+      <div class="inbox-add">
+        <label class="sr-only" for="inbox-campanha">Campanha</label>
+        <select class="control" id="inbox-campanha"></select>
+        <button type="button" class="btn btn-ghost btn-sm" id="inbox-adicionar">Adicionar a esta campanha</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="inbox-ignorar">Não é promoção</button>
+    </div>
+    <details class="inbox-ignorados" id="inbox-ignorados" hidden>
+      <summary id="inbox-ignorados-titulo">Marcados como "não é promoção"</summary>
+      <div class="inbox-list" id="inbox-ignorados-list"></div>
+    </details>
+  </section>
 
   <div class="data-notice" id="data-notice" role="status" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
@@ -1187,19 +1265,19 @@
     <button type="button" class="btn btn-ghost btn-sm" id="selection-clear">Limpar seleção</button>
   </div>
 
-  <section class="kpis" id="kpis" aria-label="Resumo dos disparos">
+  <section class="kpis" id="kpis" aria-label="Resumo das campanhas">
     <div class="kpi">
-      <span class="kpi-label">Disparos no período</span>
+      <span class="kpi-label">Campanhas no período</span>
       <span class="kpi-value" id="sum-count">—</span>
-      <span class="kpi-sub" id="sum-count-sub">registrados</span>
+      <span class="kpi-sub" id="sum-count-sub">no radar</span>
     </div>
     <div class="kpi">
       <span class="kpi-label">Total enviado</span>
       <span class="kpi-value" id="sum-enviados">—</span>
-      <span class="kpi-sub">clientes impactados</span>
+      <span class="kpi-sub">mensagens no WhatsApp</span>
     </div>
     <div class="kpi">
-      <span class="kpi-label">Abertura média</span>
+      <span class="kpi-label">Interação média</span>
       <span class="kpi-value" id="sum-abertura">—</span>
       <span class="kpi-sub" id="sum-abertura-sub"></span>
     </div>
@@ -1213,22 +1291,22 @@
   <section class="panel" id="roi-panel" aria-labelledby="roi-title">
     <div class="panel-head roi-head">
       <div>
-        <h2 class="panel-title" id="roi-title">ROI dos disparos</h2>
-        <p class="panel-hint" id="roi-explicacao">Preencha um disparo para ver o retorno sobre o investimento.</p>
+        <h2 class="panel-title" id="roi-title">ROI das campanhas</h2>
+        <p class="panel-hint" id="roi-explicacao">Carregando…</p>
       </div>
-      <span class="scope-chip" id="roi-scope">Todos os disparos</span>
+      <span class="scope-chip" id="roi-scope">Todas as campanhas</span>
     </div>
     <div class="roi-flow">
       <div class="roi-stat">
         <span class="roi-label">Investido</span>
         <span class="roi-value" id="roi-custo">—</span>
-        <span class="roi-desc">enviados × valor por envio do canal</span>
+        <span class="roi-desc">mensagens × R$ 0,04</span>
       </div>
       <span class="roi-op" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       <div class="roi-stat">
         <span class="roi-label">Retorno</span>
         <span class="roi-value" id="roi-venda">—</span>
-        <span class="roi-desc">venda gerada a partir do disparo</span>
+        <span class="roi-desc">pedidos na Web de quem recebeu</span>
       </div>
       <span class="roi-op" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg></span>
       <div class="roi-stat roi-main">
@@ -1248,7 +1326,7 @@
       <div class="month-controls">
         <span class="scope-chip" id="month-status"></span>
         <label class="sr-only" for="month-select">Mês do resumo</label>
-        <div class="month-canal" id="month-canal" role="group" aria-label="Canal do resumo"><button type="button" data-mcanal="" aria-pressed="true">Todos</button><button type="button" data-mcanal="B2list" aria-pressed="false">B2list</button><button type="button" data-mcanal="Web" aria-pressed="false">Web</button></div>
+        <div class="month-canal" id="month-canal" role="group" aria-label="Canal do resumo" hidden><button type="button" data-mcanal="" aria-pressed="true">Todos</button><button type="button" data-mcanal="B2list" aria-pressed="false">B2list</button><button type="button" data-mcanal="Web" aria-pressed="false">Web</button></div>
         <select class="control month-select" id="month-select"></select>
         <button type="button" class="icon-btn month-toggle" id="month-toggle" aria-expanded="true" aria-controls="month-body" aria-label="Minimizar resumo do mês" title="Minimizar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
@@ -1268,19 +1346,15 @@
     </div>
     <div class="month-sub">
       <div class="month-block">
-        <h3 class="month-block-title">Por canal</h3>
+        <h3 class="month-block-title">Por estado</h3>
         <div class="table-wrap">
           <table class="channel-table">
             <thead>
               <tr>
-                <th scope="col">Canal</th>
-                <th scope="col">Disparos</th>
+                <th scope="col">Estado</th>
                 <th scope="col">Enviados</th>
-                <th scope="col">Abertura</th>
                 <th scope="col">Positivação</th>
-                <th scope="col">Investido</th>
                 <th scope="col">Venda gerada</th>
-                <th scope="col">ROI</th>
               </tr>
             </thead>
             <tbody id="month-channels"></tbody>
@@ -1299,8 +1373,8 @@
   <section class="panel form-panel" id="form-card" aria-labelledby="panel-form-title" hidden>
     <div class="panel-head">
       <div>
-        <h2 class="panel-title" id="panel-form-title">Registrar disparo</h2>
-        <p class="panel-hint">Preencha após o encerramento da campanha. Não abriram, custo e ROI são calculados automaticamente.</p>
+        <h2 class="panel-title" id="panel-form-title">Nova campanha</h2>
+        <p class="panel-hint">Só o nome, a vigência, os disparos e a lâmina. Os números vêm do Krolik e do BI.</p>
       </div>
       <button type="button" class="icon-btn" id="form-close" aria-label="Fechar formulário">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -1312,61 +1386,22 @@
         <div class="form-grid">
           <div class="field span-2">
             <label class="field-label" for="f-nome">Nome da campanha</label>
-            <input class="control" id="f-nome" type="text" placeholder="Ex: Semana do Genérico" required autocomplete="off">
+            <input class="control" id="f-nome" type="text" placeholder="Ex: Vitrine On" required autocomplete="off">
           </div>
           <div class="field">
-            <label class="field-label" for="f-canal">Canal</label>
-            <select class="control" id="f-canal" required>
-              <option value="">Selecionar…</option>
-              <option value="B2list">B2list · R$ 0,30/envio</option>
-              <option value="Web">Web · R$ 0,04/envio</option>
-            </select>
+            <label class="field-label" for="f-inicio">Vigência: começa em</label>
+            <input class="control" id="f-inicio" type="date" required>
           </div>
           <div class="field">
-            <label class="field-label" for="f-estado">Estado</label>
-            <input class="control" id="f-estado" type="text" placeholder="Ex: SP ou PR / SC" required autocomplete="off">
-          </div>
-          <div class="field span-2">
-            <label class="field-label" for="f-cluster">Cluster</label>
-            <input class="control" id="f-cluster" type="text" placeholder="Ex: Novo Digital, Recorrente, Super Digital" required autocomplete="off" aria-describedby="f-cluster-hint">
-            <span class="field-hint" id="f-cluster-hint">Separe por vírgula se houver mais de um.</span>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-data">Data do disparo</label>
-            <input class="control" id="f-data" type="date" required>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-vigencia">Data de vigência</label>
-            <input class="control" id="f-vigencia" type="date" required>
+            <label class="field-label" for="f-fim">Vigência: termina em</label>
+            <input class="control" id="f-fim" type="date" required>
           </div>
         </div>
       </fieldset>
 
       <fieldset class="form-section">
-        <legend>Resultados</legend>
-        <div class="form-grid">
-          <div class="field">
-            <label class="field-label" for="f-enviados">Enviados</label>
-            <input class="control" id="f-enviados" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-abriram">Abriram</label>
-            <input class="control" id="f-abriram" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-venda">Venda gerada (R$)</label>
-            <input class="control" id="f-venda" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" required>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-positivacao">Positivação</label>
-            <input class="control" id="f-positivacao" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required>
-          </div>
-        </div>
-        <div class="form-preview" aria-live="polite">
-          <span class="preview-chip">Custo do disparo <b id="fp-custo">—</b></span>
-          <span class="preview-chip">Abertura <b id="fp-abertura">—</b></span>
-          <span class="preview-chip is-roi">ROI estimado <b id="fp-roi">—</b></span>
-        </div>
+        <legend>Disparos desta campanha <span class="field-hint">(marque os que fazem parte)</span></legend>
+        <div class="disp-check" id="f-disparos"></div>
       </fieldset>
 
       <fieldset class="form-section">
@@ -1388,61 +1423,11 @@
         </div>
       </fieldset>
 
-      <fieldset class="form-section">
-        <legend>Métricas de envio <span class="field-hint">(opcional)</span></legend>
-        <div class="form-grid">
-          <div class="field">
-            <label class="field-label" for="fm-comprado">Comprado</label>
-            <input class="control" id="fm-comprado" data-metrica="comprado" type="number" min="0" step="1" inputmode="numeric" placeholder="—">
-          </div>
-          <div class="field">
-            <label class="field-label" for="fm-clicado">Clicado</label>
-            <input class="control" id="fm-clicado" data-metrica="clicado" type="number" min="0" step="1" inputmode="numeric" placeholder="—">
-          </div>
-          <div class="field">
-            <label class="field-label" for="fm-lido">Lido</label>
-            <input class="control" id="fm-lido" data-metrica="lido" type="number" min="0" step="1" inputmode="numeric" placeholder="—">
-          </div>
-          <div class="field">
-            <label class="field-label" for="fm-recebido">Recebido</label>
-            <input class="control" id="fm-recebido" data-metrica="recebido" type="number" min="0" step="1" inputmode="numeric" placeholder="—">
-          </div>
-          <div class="field">
-            <label class="field-label" for="fm-enviado">Enviado</label>
-            <input class="control" id="fm-enviado" data-metrica="enviado" type="number" min="0" step="1" inputmode="numeric" placeholder="—">
-          </div>
-          <div class="field">
-            <label class="field-label" for="fm-falho">Falho</label>
-            <input class="control" id="fm-falho" data-metrica="falho" type="number" min="0" step="1" inputmode="numeric" placeholder="—">
-          </div>
-          <div class="field">
-            <label class="field-label" for="fm-pedidos">Positivações / Pedidos</label>
-            <input class="control" id="fm-pedidos" data-metrica="pedidos" type="number" min="0" step="1" inputmode="numeric" placeholder="—">
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset class="form-section">
-        <legend>Planilha de itens <span class="field-hint">(opcional)</span></legend>
-        <input class="sr-only" id="f-planilha" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
-        <label class="file-drop" for="f-planilha" id="planilha-drop">
-          <span class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
-          <span class="file-text">
-            <strong id="planilha-title">Escolher planilha ou arrastar para cá</strong>
-            <span id="planilha-sub">XLSX ou CSV · a primeira linha vira o cabeçalho da tabela</span>
-          </span>
-        </label>
-        <div class="planilha-info" id="planilha-info" hidden>
-          <span class="planilha-chip" id="planilha-chip"></span>
-          <button type="button" class="btn btn-ghost btn-sm" id="planilha-remove-btn">Remover planilha</button>
-        </div>
-      </fieldset>
-
       <div class="form-footer">
         <span class="form-status" id="form-status" role="status"></span>
         <div class="form-buttons">
           <button type="button" class="btn btn-ghost" id="form-cancel">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="submit-btn"><span class="btn-label">Adicionar disparo</span></button>
+          <button type="submit" class="btn btn-primary" id="submit-btn"><span class="btn-label">Criar campanha</span></button>
         </div>
       </div>
     </form>
@@ -1450,7 +1435,7 @@
 
   <section class="toolbar" aria-label="Filtros">
     <div class="toolbar-filters">
-      <div class="field">
+      <div class="field" hidden>
         <label class="field-label" for="filter-canal">Canal</label>
         <select class="control" id="filter-canal">
           <option value="">Todos os canais</option>
@@ -1459,13 +1444,13 @@
         </select>
       </div>
       <div class="field">
-        <label class="field-label" for="filter-data">Data do disparo</label>
+        <label class="field-label" for="filter-data">Vigente no dia</label>
         <input class="control" id="filter-data" type="date">
       </div>
       <div class="field field-search">
         <label class="field-label" for="filter-busca">Buscar</label>
         <div class="search-wrap">
-          <input class="control" id="filter-busca" type="search" placeholder="Nome do disparo ou cluster" autocomplete="off" spellcheck="false">
+          <input class="control" id="filter-busca" type="search" placeholder="Nome da campanha ou cluster" autocomplete="off" spellcheck="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
       </div>
@@ -1477,13 +1462,13 @@
         <label class="field-label" for="sort-key">Ordenar por</label>
         <div class="sort-control">
           <select class="control" id="sort-key">
-            <option value="data">Data do disparo</option>
+            <option value="data">Início da campanha</option>
             <option value="vendaGerada">Venda gerada</option>
             <option value="positivacao">Positivação</option>
-            <option value="custoDisparo">Custo do disparo</option>
+            <option value="custoDisparo">Custo dos envios</option>
             <option value="enviados">Enviados</option>
-            <option value="abriram">Abriram</option>
-            <option value="naoAbriram">Não abriram</option>
+            <option value="abriram">Leram ou responderam</option>
+            <option value="naoAbriram">Não leram</option>
           </select>
           <button type="button" class="sort-dir" id="sort-dir" aria-label="Maior primeiro. Clique para inverter a ordem">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
@@ -1494,13 +1479,13 @@
     </div>
   </section>
 
-  <section class="cards" id="cards" aria-label="Disparos registrados" aria-busy="true">
+  <section class="cards" id="cards" aria-label="Campanhas" aria-busy="true">
     <div class="skeleton" aria-hidden="true"></div>
     <div class="skeleton" aria-hidden="true"></div>
     <div class="skeleton" aria-hidden="true"></div>
   </section>
 
-  <footer class="page">B2list &amp; Web · dados preenchidos manualmente após cada disparo</footer>
+  <footer class="page">Web · números recalculados a cada 15 minutos: envios do Krolik e pedidos eletrônicos do BI</footer>
 </main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Lâmina da promoção" hidden>
@@ -1566,17 +1551,65 @@
     </table></div>`;
   }
 
+  function miniTable(headers, rows, numFrom){
+    if(!rows.length) return '<div class="details-state">Sem dados.</div>';
+    return `<div class="details-scroll"><table class="details-table">
+      <thead><tr>${headers.map((h, i) => `<th scope="col"${i >= numFrom ? ' class="num"' : ''}>${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td${i >= numFrom ? ' class="num"' : ''}>${v}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
+  }
+
+  // envios por chave (estado ou cluster) + venda/positivação por chave
+  function linhasPor(envios, vendas){
+    const ks = [...new Set([...Object.keys(envios || {}), ...Object.keys(vendas || {})])];
+    return ks.map(k => {
+      const v = vendas ? (vendas[k] || { positivacao: 0, venda: 0 }) : null;
+      return { k, env: Number((envios || {})[k]) || 0, pos: v ? v.positivacao : null, venda: v ? v.venda : null };
+    })
+      .sort((a, b) => (b.venda || 0) - (a.venda || 0) || b.env - a.env)
+      .map(x => [esc(x.k || '—'), fmtInt(x.env), x.pos == null ? '—' : fmtInt(x.pos), x.venda == null ? '—' : fmtMoney(x.venda)]);
+  }
+
+  const LIMITE_LINHAS = 200;
+  function compradoresHtml(t){
+    const iV = t.headers.indexOf('Venda (R$)'), iD = t.headers.indexOf('Primeira compra');
+    const rows = t.rows.slice(0, LIMITE_LINHAS).map(r => r.map((v, i) =>
+      i === iV ? Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : i === iD ? fmtDate(v) : v));
+    const nota = t.rows.length > LIMITE_LINHAS
+      ? `<div class="details-state">Mostrando os ${LIMITE_LINHAS} clientes que mais compraram. A planilha baixada tem todos os ${fmtInt(t.rows.length)}.</div>` : '';
+    return tableHtml({ headers: t.headers, rows }) + nota;
+  }
+
   function detailsHtml(c){
-    const t = planilhaCache.get(c.planilhaId);
-    const body = t === undefined ? '<div class="details-state">Carregando itens…</div>'
-      : t === null ? '<div class="details-state">Não foi possível carregar a planilha.</div>'
-      : tableHtml(t);
-    return `<div class="details-head">${c.planilhaNome ? `<span class="details-file">${esc(c.planilhaNome)}</span>` : ''}</div>${body}`;
+    const disp = (c.disparos || []).map(d => [
+      esc(fmtDM(d.data)) + (d.hora ? ` <span class="dt-dim">${esc(d.hora)}</span>` : ''),
+      esc(d.nome || '') + (d.manual ? ' <span class="dt-dim">(registro digitado)</span>' : '') + (d.semDados ? ' <span class="dt-dim">(sem dados no Krolik)</span>' : ''),
+      esc(d.manual ? '—' : ufsTexto(d.ufs)),
+      fmtInt(d.enviados),
+      fmtInt(d.manual ? d.abriram : interagiram(d.status)),
+      d.positivacao == null ? '—' : fmtInt(d.positivacao),
+      d.venda == null ? '—' : fmtMoney(d.venda),
+    ]);
+    const t = c.planilhaId ? planilhaCache.get(c.planilhaId) : null;
+    const comp = !c.planilhaId
+      ? `<div class="details-state">${c.calculando ? 'Calculando. A lista aparece em até 15 minutos.' : 'Ninguém que recebeu comprou na Web ainda.'}</div>`
+      : t === undefined ? '<div class="details-state">Carregando clientes…</div>'
+      : t === null ? '<div class="details-state">Não foi possível carregar a lista.</div>'
+      : compradoresHtml(t);
+    const secao = (titulo, corpo, extra = '') => `<div class="dt-sec"><div class="details-head dt-head"><span class="details-title">${titulo}</span>${extra}</div>${corpo}</div>`;
+    return `<p class="dt-note">A venda é a soma dos pedidos na Web (pedido eletrônico) de quem recebeu, do dia do primeiro disparo que o cliente recebeu até o fim da vigência. Cada cliente conta uma vez, no primeiro disparo que recebeu.${c.calculando ? ' Esta campanha mudou agora: os números completos entram no próximo cálculo, em até 15 minutos.' : ''}</p>
+      ${secao('Disparos desta campanha', miniTable(['Dia', 'Disparo', 'Estados', 'Enviados', 'Leram ou responderam', 'Positivação', 'Venda'], disp, 3))}
+      <div class="dt-grid">
+        ${secao('Por estado', miniTable(['Estado', 'Enviados', 'Positivação', 'Venda'], linhasPor(c.ufs, c.vendaUfs), 1))}
+        ${secao('Por cluster', miniTable(['Cluster', 'Enviados', 'Positivação', 'Venda'], linhasPor(c.clusters, c.vendaClusters), 1))}
+      </div>
+      ${secao(`Clientes que compraram${c.planilhaLinhas ? ' · ' + fmtInt(c.planilhaLinhas) : ''}`, comp,
+        c.planilhaId ? `<button type="button" class="btn btn-ghost btn-sm" data-baixar="${esc(c.id)}">Baixar planilha</button>` : '')}`;
   }
 
   async function toggleDetails(id){
     const entry = latestDocs.find(d => d.id === id);
-    if(!entry || !entry.data.planilhaId) return;
+    if(!entry) return;
     const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
     const btn = card && card.querySelector('[data-itens]');
     if(expandedIds.has(id)){
@@ -1597,9 +1630,9 @@
     box.innerHTML = detailsHtml(entry.data);
     card?.querySelector('.card-footer')?.before(box);
     const pid = entry.data.planilhaId;
-    if(!planilhaCache.has(pid)){
+    if(pid && !planilhaCache.has(pid)){
       try{
-        const res = await fetch('/api/planilhas/' + encodeURIComponent(pid));
+        const res = await fetch('/api/planilhas/' + pid, { cache: 'no-store' });
         if(!res.ok) throw new Error('HTTP ' + res.status);
         planilhaCache.set(pid, await res.json());
       }catch(err){
@@ -1607,7 +1640,8 @@
         planilhaCache.set(pid, null);
       }
       const live = document.getElementById('details-' + id);
-      if(live) live.innerHTML = detailsHtml(entry.data);
+      const atual = latestDocs.find(d => d.id === id);
+      if(live && atual) live.innerHTML = detailsHtml(atual.data);
     }
   }
 
@@ -1628,39 +1662,227 @@
     return { headers, rows: norm.slice(1) };
   }
 
-  function showPlanilhaInfo(nome, linhas){
-    $('planilha-chip').innerHTML = `${esc(nome || 'Planilha')} · <b>${fmtInt(linhas)}</b> ${linhas === 1 ? 'item' : 'itens'}`;
-    $('planilha-info').hidden = false;
-    $('planilha-title').textContent = 'Trocar planilha';
-  }
+
 
   function resetPlanilhaState(){
     currentPlanilha = null;
     pendingPlanilha = null;
-    $('f-planilha').value = '';
-    $('planilha-info').hidden = true;
-    $('planilha-title').textContent = 'Escolher planilha ou arrastar para cá';
   }
 
-  async function handlePlanilhaFile(file){
-    if(!file) return;
-    if(!/\.(xlsx|xls|csv)$/i.test(file.name)){
-      toast('Formato não suportado. Use XLSX ou CSV.', 'error');
-      return;
+
+
+
+  /* ---------- campanhas montadas a partir dos disparos do Krolik ---------- */
+
+  let v2 = { campanhas: [], pendentes: [], ignorados: [], vendaAte: null, geradoEm: null };
+  const inboxSel = new Set();
+  let inboxSig = '';
+  let formDisparos = new Set();
+  let formMostrarOutros = false;
+
+  const fmtDM = iso => { const [, m, d] = String(iso || '').split('-'); return d ? `${d}/${m}` : '—'; };
+  const interagiram = st => (Number(st && st.lido) || 0) + (Number(st && st.respondeu) || 0);
+  const ufsTexto = ufs => Object.entries(ufs || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k]) => k).join(' / ') || '—';
+  const porDataDesc = (a, b) => ((b.data || '') + (b.hora || '')).localeCompare((a.data || '') + (a.hora || ''));
+  const STATUS_LABEL = [['lido', 'Leram'], ['respondeu', 'Responderam'], ['clicou', 'Clicaram no botão'],
+    ['entregue', 'Receberam e não leram'], ['enviado', 'Sem confirmação de entrega'], ['falhou', 'Falharam']];
+
+  function acharDisparo(chave){
+    for(const d of v2.pendentes || []) if(d.chave === chave) return d;
+    for(const d of v2.ignorados || []) if(d.chave === chave) return d;
+    for(const c of v2.campanhas || []) for(const d of c.disparos || []) if(d.chave === chave) return { ...d, campanha: c.nome, campanhaId: c.id };
+    return null;
+  }
+
+  /* caixa de disparos novos */
+
+  function inboxRowHtml(d, ignorado){
+    const p = d.previa;
+    const acao = ignorado
+      ? `<button type="button" class="btn btn-ghost btn-sm" data-recuperar="${esc(d.chave)}"><span>Recuperar</span></button>`
+      : d.sugestao
+        ? `<button type="button" class="btn btn-ghost btn-sm" data-sugestao="${esc(d.chave)}" data-campanha="${esc(d.sugestao.id)}" title="Adicionar a ${esc(d.sugestao.nome)}"><span>Adicionar a ${esc(d.sugestao.nome)}</span></button>`
+        : '';
+    return `<div class="ib-row${!ignorado && inboxSel.has(d.chave) ? ' is-sel' : ''}" data-chave="${esc(d.chave)}">
+      ${ignorado ? '<span aria-hidden="true"></span>' : `<input type="checkbox" class="ib-check" value="${esc(d.chave)}" aria-label="Marcar ${esc(d.nome)} de ${fmtDM(d.data)}"${inboxSel.has(d.chave) ? ' checked' : ''}>`}
+      <span class="ib-date">${fmtDM(d.data)}${d.hora ? `<small>${esc(d.hora)}</small>` : ''}</span>
+      <span class="ib-name"><b title="${esc(d.nome)}">${esc(d.nome)}</b><small>${esc(ufsTexto(d.ufs))}</small></span>
+      <span class="ib-num"><b>${fmtInt(d.enviados)}</b><small>enviados</small></span>
+      <span class="ib-num"><b>${fmtInt(interagiram(d.status))}</b><small>leram ou responderam</small></span>
+      <span class="ib-num"><b>${p ? fmtMoney(p.venda) : '—'}</b><small>venda no próprio dia</small></span>
+      <span class="ib-act">${acao}</span>
+    </div>`;
+  }
+
+  function updateInboxActions(){
+    const n = inboxSel.size;
+    $('inbox-actions').hidden = n === 0;
+    $('inbox-sel').textContent = `${n} disparo${n === 1 ? '' : 's'} marcado${n === 1 ? '' : 's'}`;
+    $('inbox-adicionar').disabled = !(v2.campanhas || []).length;
+    document.querySelectorAll('#inbox-list .ib-row').forEach(r => r.classList.toggle('is-sel', inboxSel.has(r.dataset.chave)));
+  }
+
+  function renderInbox(force){
+    const pend = v2.pendentes || [], ign = v2.ignorados || [];
+    const sig = JSON.stringify([pend, ign.map(d => d.chave), (v2.campanhas || []).map(c => [c.id, c.nome, c.inicio, c.vigencia])]);
+    if(!force && sig === inboxSig) return;
+    inboxSig = sig;
+    const vivos = new Set(pend.map(d => d.chave));
+    for(const k of [...inboxSel]) if(!vivos.has(k)) inboxSel.delete(k);
+    $('inbox').hidden = !pend.length && !ign.length;
+    $('inbox-count').textContent = pend.length ? `${pend.length} sem campanha` : 'Tudo em dia';
+    $('inbox-count').classList.toggle('is-scoped', pend.length > 0);
+    $('inbox-list').innerHTML = pend.length
+      ? pend.map(d => inboxRowHtml(d, false)).join('')
+      : '<div class="details-state">Nenhum disparo sem campanha. Quando houver um disparo novo no Krolik, ele aparece aqui em até 15 minutos.</div>';
+    const sel = $('inbox-campanha');
+    const antes = sel.value;
+    sel.innerHTML = (v2.campanhas || []).map(c => `<option value="${esc(c.id)}">${esc(c.nome)} · ${fmtDM(c.inicio)} a ${fmtDM(c.vigencia)}</option>`).join('');
+    if(antes && [...sel.options].some(o => o.value === antes)) sel.value = antes;
+    $('inbox-ignorados').hidden = !ign.length;
+    $('inbox-ignorados-titulo').textContent = `Marcados como "não é promoção" (${ign.length})`;
+    $('inbox-ignorados-list').innerHTML = ign.map(d => inboxRowHtml(d, true)).join('');
+    updateInboxActions();
+  }
+
+  async function salvarCampanha(id, corpo){
+    const res = await fetch(id ? '/api/v2/campanhas/' + encodeURIComponent(id) : '/api/v2/campanhas', {
+      method: id ? 'PUT' : 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(corpo),
+    });
+    if(!res.ok){
+      const b = await res.json().catch(() => ({}));
+      throw new Error(b.error || ('HTTP ' + res.status));
     }
-    if(file.size > 15 * 1024 * 1024){
-      toast('A planilha passa de 15 MB. Escolha um arquivo menor.', 'error');
-      return;
-    }
-    $('planilha-title').textContent = 'Lendo planilha…';
+    return res.json();
+  }
+
+  async function adicionarACampanha(chaves, campanhaId, btn){
+    const c = (v2.campanhas || []).find(x => x.id === campanhaId);
+    if(!c || !chaves.length) return;
+    if(btn) btn.disabled = true;
     try{
-      const t = await parsePlanilha(file);
-      pendingPlanilha = { nome: file.name, ...t };
-      showPlanilhaInfo(file.name, t.rows.length);
+      await salvarCampanha(c.id, { nome: c.nome, inicio: c.inicio, fim: c.vigencia, imagemId: c.imagemId,
+        disparos: [...new Set([...(c.disparos || []).map(d => d.chave), ...chaves])] });
+      chaves.forEach(k => inboxSel.delete(k));
+      await loadCampanhas({ force: true });
+      flashCard(c.id);
+      toast(`${chaves.length === 1 ? 'Disparo adicionado' : chaves.length + ' disparos adicionados'} a ${c.nome}. A venda completa entra em até 15 minutos.`);
     }catch(err){
       console.error(err);
-      $('planilha-title').textContent = currentPlanilha ? 'Trocar planilha' : 'Escolher planilha ou arrastar para cá';
-      toast('Não foi possível ler a planilha: ' + err.message, 'error');
+      toast('Não foi possível adicionar: ' + err.message, 'error');
+    }finally{
+      if(btn) btn.disabled = false;
+    }
+  }
+
+  async function marcarIgnorado(chaves, ignorar, btn){
+    if(!chaves.length) return;
+    if(btn) btn.disabled = true;
+    try{
+      const res = await fetch('/api/v2/ignorar', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ chaves, ignorar }),
+      });
+      if(!res.ok){
+        const b = await res.json().catch(() => ({}));
+        throw new Error(b.error || ('HTTP ' + res.status));
+      }
+      chaves.forEach(k => inboxSel.delete(k));
+      await loadCampanhas({ force: true });
+      toast(ignorar ? 'Tirado da caixa. Dá para recuperar em "Marcados como não é promoção".' : 'O disparo voltou para a caixa.');
+    }catch(err){
+      console.error(err);
+      toast('Não foi possível salvar: ' + err.message, 'error');
+    }finally{
+      if(btn) btn.disabled = false;
+    }
+  }
+
+  /* lista de disparos no formulário */
+
+  function opcoesFormulario(){
+    const itens = new Map();
+    const proprios = editingId ? (((latestDocs.find(d => d.id === editingId) || {}).data || {}).disparos || []) : [];
+    proprios.forEach(d => itens.set(d.chave, { ...d, grupo: 'proprio' }));
+    (v2.pendentes || []).forEach(d => { if(!itens.has(d.chave)) itens.set(d.chave, { ...d, grupo: 'novo' }); });
+    const mostrar = k => formMostrarOutros || formDisparos.has(k);
+    (v2.campanhas || []).forEach(c => {
+      if(c.id === editingId) return;
+      (c.disparos || []).forEach(d => {
+        if(!d.manual && !itens.has(d.chave) && mostrar(d.chave)) itens.set(d.chave, { ...d, grupo: 'outra', campanha: c.nome });
+      });
+    });
+    (v2.ignorados || []).forEach(d => { if(!itens.has(d.chave) && mostrar(d.chave)) itens.set(d.chave, { ...d, grupo: 'ignorado' }); });
+    return [...itens.values()].sort(porDataDesc);
+  }
+
+  function renderFormDisparos(){
+    const itens = opcoesFormulario();
+    const origem = d => d.grupo === 'novo' ? '<span class="tag tag-accent">novo</span>'
+      : d.grupo === 'outra' ? `<span class="dc-from">hoje em ${esc(d.campanha)}</span>`
+      : d.grupo === 'ignorado' ? '<span class="dc-from">marcado como não é promoção</span>'
+      : d.manual ? '<span class="dc-from">registro digitado</span>' : '';
+    $('f-disparos').innerHTML = (itens.length
+      ? itens.map(d => `<label class="dc-row">
+          <input type="checkbox" value="${esc(d.chave)}"${formDisparos.has(d.chave) ? ' checked' : ''}>
+          <span class="dc-date">${fmtDM(d.data)}${d.hora ? ` <span class="dt-dim">${esc(d.hora)}</span>` : ''}</span>
+          <span class="dc-name" title="${esc(d.nome || '')}">${esc(d.nome || '')} ${origem(d)}</span>
+          <span class="dc-num">${d.manual ? '' : esc(ufsTexto(d.ufs))}</span>
+          <span class="dc-num">${fmtInt(d.enviados)} env.</span>
+        </label>`).join('')
+      : '<div class="details-state">Nenhum disparo sem campanha agora.</div>')
+      + `<button type="button" class="dc-more" id="f-disparos-outros">${formMostrarOutros ? 'Esconder os disparos de outras campanhas' : 'Mostrar também os disparos que já estão em outras campanhas'}</button>`;
+  }
+
+  // a vigência sempre cobre o dia dos disparos marcados
+  function ajustarVigencia(chave){
+    const d = acharDisparo(chave);
+    if(!d || !d.data) return;
+    if(!$('f-inicio').value || d.data < $('f-inicio').value) $('f-inicio').value = d.data;
+    if(!$('f-fim').value || d.data > $('f-fim').value) $('f-fim').value = d.data;
+  }
+
+  /* planilha de quem comprou */
+
+  async function baixarPlanilha(id, btn){
+    const entry = latestDocs.find(d => d.id === id);
+    if(!entry || !entry.data.planilhaId) return;
+    const c = entry.data, pid = c.planilhaId;
+    if(btn) btn.disabled = true;
+    try{
+      if(typeof XLSX === 'undefined') throw new Error('o gerador de planilhas ainda está carregando, tente de novo em instantes');
+      let t = planilhaCache.get(pid);
+      if(!t){
+        const res = await fetch('/api/planilhas/' + pid, { cache: 'no-store' });
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        t = await res.json();
+        planilhaCache.set(pid, t);
+      }
+      const iV = t.headers.indexOf('Venda (R$)'), iP = t.headers.indexOf('Pedidos'), iD = t.headers.indexOf('Primeira compra');
+      const aoa = [t.headers, ...t.rows.map(r => r.map((v, i) => (i === iV || i === iP) ? Number(v) || 0 : i === iD ? fmtDate(v) : v))];
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: aoa.length - 1, c: t.headers.length - 1 } }) };
+      ws['!cols'] = t.headers.map((h, i) => ({ wch: Math.min(48, Math.max(String(h).length, ...t.rows.slice(0, 300).map(r => String(r[i] ?? '').length)) + 2) }));
+      if(iV >= 0) for(let r = 1; r < aoa.length; r++){ const cell = ws[XLSX.utils.encode_cell({ r, c: iV })]; if(cell) cell.z = '#,##0.00'; }
+      const sobre = XLSX.utils.aoa_to_sheet([
+        ['Campanha', c.nome],
+        ['Vigência', `${fmtDate(c.inicio)} a ${fmtDate(c.vigencia)}`],
+        ['Venda até', fmtDate(v2.vendaAte)],
+        ['Como é contado', 'Pedidos na Web (pedido eletrônico) de quem recebeu, do dia do primeiro disparo que o cliente recebeu até o fim da vigência.'],
+      ]);
+      sobre['!cols'] = [{ wch: 16 }, { wch: 110 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Clientes');
+      XLSX.utils.book_append_sheet(wb, sobre, 'Sobre');
+      XLSX.writeFile(wb, `${String(c.nome || 'Campanha').replace(/[\\/:*?"<>|]+/g, ' ').trim()} - clientes que compraram.xlsx`);
+    }catch(err){
+      console.error(err);
+      toast('Não foi possível gerar a planilha: ' + err.message, 'error');
+    }finally{
+      if(btn) btn.disabled = false;
     }
   }
 
@@ -1758,18 +1980,26 @@
     const m = computeMetrics(c);
     const sel = selectedIds.has(id);
     const nome = c.nome || 'Sem nome';
-    const canal = c.canal || '—';
-    const tags = splitTags(c.cluster, 'Sem cluster');
+    const clusters = String(c.cluster || '').split(',').map(s => s.trim()).filter(Boolean);
+    const tags = clusters.slice(0, 2);
     const pct = Math.round(m.pctAbriu);
+    const st = c.status || {};
+    const nDisp = (c.disparos || []).length;
+    const respondeu = Number(st.respondeu) || 0;
+    const base = Number(c.clientes) || m.enviados;
+    const pctPos = base > 0 ? (m.positivacao / base) * 100 : 0;
+    const open = expandedIds.has(id);
+    const strip = STATUS_LABEL.filter(([k]) => Number(st[k]) > 0)
+      .map(([k, l]) => `<span class="ck${k === 'falhou' ? ' bad' : ''}">${l} <b>${fmtInt(st[k])}</b></span>`).join('');
     return `
       <article class="card${sel ? ' is-selected' : ''}" data-id="${esc(id)}" tabindex="0" style="--i:${Math.min(index, 10)}"
         aria-label="${esc(nome)}. ${sel ? 'Selecionado para comparação' : 'Pressione Enter para comparar'}">
         <div class="card-main">
           <div class="card-lead">
-            <div class="ring" style="--pct:${m.pctAbriu.toFixed(1)}" role="img" aria-label="${pct}% abriram">
-              <span class="ring-label" aria-hidden="true"><b>${pct}%</b><span>abriu</span></span>
+            <div class="ring" style="--pct:${m.pctAbriu.toFixed(1)}" role="img" aria-label="${pct}% leram ou responderam">
+              <span class="ring-label" aria-hidden="true"><b>${pct}%</b><span>leram</span></span>
             </div>
-            <span class="lead-sub${sortKey === 'abriram' ? ' is-sorted' : ''}"><b>${fmtInt(m.abriram)}</b>${m.abriram === 1 ? 'abriu' : 'abriram'}</span>
+            <span class="lead-sub${sortKey === 'abriram' ? ' is-sorted' : ''}"><b>${fmtInt(m.abriram)}</b>leram ou responderam</span>
           </div>
           <div class="card-id">
             ${c.imagemId ? `
@@ -1780,29 +2010,31 @@
             <div class="card-id-text">
               <div class="badges">
                 ${tags.map(t => `<span class="tag tag-accent" title="${esc(t)}">${highlight(t)}</span>`).join('')}
-                <span class="tag tag-canal" data-canal="${esc(canal)}">${esc(canal)}</span>
+                ${clusters.length > tags.length ? `<span class="tag tag-canal" title="${esc(clusters.slice(2).join(', '))}">+${clusters.length - tags.length}</span>` : ''}
+                <span class="tag tag-canal" data-canal="Web">Web</span>
+                ${c.calculando ? '<span class="tag tag-calc" title="A campanha mudou agora. Os números completos entram em até 15 minutos.">calculando…</span>' : ''}
               </div>
               <h3 class="promo-title">${highlight(nome)}</h3>
               <p class="promo-meta">
-                <span>Disparo ${fmtDate(c.data)}</span><span class="sep" aria-hidden="true">·</span><span>Vigente até ${fmtDate(c.vigencia)}</span>
+                <span>Vigência ${fmtDate(c.inicio || c.data)} a ${fmtDate(c.vigencia)}</span><span class="sep" aria-hidden="true">·</span><span>${nDisp} disparo${nDisp === 1 ? '' : 's'}</span>
               </p>
             </div>
           </div>
           <div class="ledger">
-            ${metricHtml('Enviados', fmtInt(m.enviados), 'clientes', '', 'enviados')}
-            ${metricHtml('Não abriram', fmtInt(m.naoAbriram), `${fmtPct(m.pctNao)} sem retorno`, m.pctNao >= 50 ? 'bad' : '', 'naoAbriram')}
-            ${metricHtml('Custo do disparo', fmtMoney(m.custoDisparo), `${esc(canal)} · R$ ${m.custoPorEnvio.toFixed(2).replace('.', ',')}/envio`, '', 'custoDisparo')}
-            ${metricHtml('Venda gerada', fmtMoney(m.vendaGerada), 'informado pela equipe', '', 'vendaGerada')}
-            ${metricHtml('Positivação', fmtInt(m.positivacao), `${fmtPct(m.pctPositivacao)} dos enviados`, 'good', 'positivacao')}
-            ${metricHtml('Estado', esc(c.estado || '—'), 'região do disparo', 'is-text')}
+            ${metricHtml('Enviados', fmtInt(m.enviados), 'mensagens', '', 'enviados')}
+            ${metricHtml('Responderam', fmtInt(respondeu), `${fmtPct(m.enviados > 0 ? (respondeu / m.enviados) * 100 : 0)} dos enviados`)}
+            ${metricHtml('Custo dos envios', fmtMoney(m.custoDisparo), 'R$ 0,04 por mensagem', '', 'custoDisparo')}
+            ${metricHtml('Venda gerada', fmtMoney(m.vendaGerada), c.calculando ? 'calculando…' : `${fmtInt(c.pedidos)} pedido${Number(c.pedidos) === 1 ? '' : 's'} na Web`, '', 'vendaGerada')}
+            ${metricHtml('Positivação', fmtInt(m.positivacao), `${fmtPct(pctPos)} de quem recebeu`, 'good', 'positivacao')}
+            ${metricHtml('Estados', esc(c.estado || '—'), 'para onde foi', 'is-text')}
           </div>
         </div>
-        ${c.metricas && Object.keys(c.metricas).length ? `<div class="click-strip"><span class="ck-title">Métricas de envio</span>${Object.entries({"comprado":"Comprado","clicado":"Clicado","lido":"Lido","recebido":"Recebido","enviado":"Enviado","falho":"Falho","pedidos":"Positivações / Pedidos"}).filter(([k]) => c.metricas[k] != null).map(([k, l]) => `<span class="ck${k === 'falho' ? ' bad' : ''}">${l} <b>${fmtInt(c.metricas[k])}</b></span>`).join('')}</div>` : ''}
-        ${c.planilhaId && expandedIds.has(id) ? `<div class="card-details" id="details-${esc(id)}">${detailsHtml(c)}</div>` : ''}
+        ${strip ? `<div class="click-strip"><span class="ck-title">Mensagens</span>${strip}</div>` : ''}
+        ${open ? `<div class="card-details" id="details-${esc(id)}">${detailsHtml(c)}</div>` : ''}
         <div class="card-footer">
           <span class="select-hint"><span class="check" aria-hidden="true">${ICON.check}</span><span class="select-text">${sel ? 'Selecionado' : 'Clique para comparar'}</span></span>
           <div class="card-actions">
-            ${c.planilhaId ? `<button type="button" class="items-btn${expandedIds.has(id) ? ' is-open' : ''}" data-itens="${esc(id)}" aria-expanded="${expandedIds.has(id)}"><span class="items-label">${expandedIds.has(id) ? 'Ver menos' : 'Ver mais'}</span>${ICON.chevron}</button>` : ''}
+            <button type="button" class="items-btn${open ? ' is-open' : ''}" data-itens="${esc(id)}" aria-expanded="${open}"><span class="items-label">${open ? 'Ver menos' : 'Ver mais'}</span>${ICON.chevron}</button>
             <button type="button" class="action-btn" data-edit="${esc(id)}">${ICON.edit}<span>Editar</span></button>
             <button type="button" class="action-btn danger" data-remove="${esc(id)}">${ICON.trash}<span>Remover</span></button>
           </div>
@@ -1818,15 +2050,15 @@
       if(latestDocs.length === 0){
         container.innerHTML = `
           <div class="empty-state">
-            <strong>Nenhum disparo registrado ainda</strong>
-            <span>Registre o primeiro disparo para acompanhar abertura, positivação e ROI.</span>
-            <button type="button" class="btn btn-primary" data-action="new">${ICON.plus}<span>Registrar disparo</span></button>
+            <strong>Nenhuma campanha ainda</strong>
+            <span>Junte os disparos novos do Krolik em uma campanha para acompanhar venda, positivação e ROI.</span>
+            <button type="button" class="btn btn-primary" data-action="new">${ICON.plus}<span>Nova campanha</span></button>
           </div>`;
       }else{
         container.innerHTML = `
           <div class="empty-state">
-            <strong>Nenhum disparo encontrado</strong>
-            <span>Nenhum registro corresponde aos filtros aplicados.</span>
+            <strong>Nenhuma campanha encontrada</strong>
+            <span>Nenhuma campanha corresponde aos filtros aplicados.</span>
             <button type="button" class="btn btn-ghost" data-action="clear-filters">Limpar filtros</button>
           </div>`;
       }
@@ -1946,40 +2178,45 @@
     $('month-status').classList.toggle('is-scoped', ongoing);
     const dates = entries.map(d => d.data.data).filter(Boolean).sort();
     $('month-hint').innerHTML = `<span class="month-status-inline">${ongoing ? 'Em andamento' : 'Mês fechado'} · </span>` +
-      esc(`${fmtInt(cur.count)} disparo${cur.count === 1 ? '' : 's'} entre ${fmtDate(dates[0])} e ${fmtDate(dates[dates.length - 1])}` +
+      esc(`${fmtInt(cur.count)} campanha${cur.count === 1 ? '' : 's'} começando entre ${fmtDate(dates[0])} e ${fmtDate(dates[dates.length - 1])}` +
       (prev ? `, comparado com ${monthName(prevKey)}.` : '. Sem mês anterior registrado para comparar.'));
 
     $('month-stats').innerHTML = [
-      mstatHtml('Disparos', fmtInt(cur.count), 'no mês', deltaHtml(cur.count, p('count'), 'pct', prevKey)),
-      mstatHtml('Enviados', fmtInt(cur.enviados), 'clientes impactados', deltaHtml(cur.enviados, p('enviados'), 'pct', prevKey)),
-      mstatHtml('Abertura média', fmtPct(cur.abertura), `${fmtInt(cur.abriram)} aberturas`, deltaHtml(cur.abertura, p('abertura'), 'pp', prevKey)),
+      mstatHtml('Campanhas', fmtInt(cur.count), 'começaram no mês', deltaHtml(cur.count, p('count'), 'pct', prevKey)),
+      mstatHtml('Enviados', fmtInt(cur.enviados), 'mensagens', deltaHtml(cur.enviados, p('enviados'), 'pct', prevKey)),
+      mstatHtml('Interação', fmtPct(cur.abertura), `${fmtInt(cur.abriram)} leram ou responderam`, deltaHtml(cur.abertura, p('abertura'), 'pp', prevKey)),
       mstatHtml('Positivação', fmtInt(cur.positivacao), `${fmtPct(cur.pctPos)} dos enviados`, deltaHtml(cur.positivacao, p('positivacao'), 'pct', prevKey)),
-      mstatHtml('Investido', fmtMoney(cur.custo), 'custo dos disparos', deltaHtml(cur.custo, p('custo'), 'pct', prevKey)),
-      mstatHtml('Venda gerada', fmtMoney(cur.venda), 'informada pela equipe', deltaHtml(cur.venda, p('venda'), 'pct', prevKey)),
+      mstatHtml('Investido', fmtMoney(cur.custo), 'R$ 0,04 por mensagem', deltaHtml(cur.custo, p('custo'), 'pct', prevKey)),
+      mstatHtml('Venda gerada', fmtMoney(cur.venda), 'pedidos na Web', deltaHtml(cur.venda, p('venda'), 'pct', prevKey)),
     ].join('');
 
     const roiEl = $('month-roi');
     roiEl.textContent = cur.roi == null ? '—' : fmtRoi(cur.roi);
     roiEl.classList.toggle('bad', cur.roi != null && cur.roi < 0);
     $('month-roi-desc').textContent = cur.roi == null
-      ? 'sem custo de disparo no mês'
+      ? 'sem envios no mês'
       : `cada R$ 1 investido virou R$ ${(cur.venda / cur.custo).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     $('month-roi-delta').innerHTML = deltaHtml(cur.roi, prev ? prev.roi : null, 'pp', prevKey);
 
-    const canais = ['B2list', 'Web'].filter(c => entries.some(d => d.data.canal === c));
-    const rowHtml = (label, t, isTotal) => `
+    const porUf = {};
+    const somaUf = k => (porUf[k] ||= { enviados: 0, positivacao: 0, venda: 0 });
+    entries.forEach(({ data: c }) => {
+      Object.entries(c.ufs || {}).forEach(([k, v]) => { somaUf(k).enviados += Number(v) || 0; });
+      Object.entries(c.vendaUfs || {}).forEach(([k, v]) => { const t = somaUf(k); t.positivacao += Number(v.positivacao) || 0; t.venda += Number(v.venda) || 0; });
+    });
+    const linhasUf = Object.entries(porUf).sort((a, b) => b[1].venda - a[1].venda || b[1].enviados - a[1].enviados);
+    const resto = { enviados: cur.enviados, positivacao: cur.positivacao, venda: cur.venda };
+    linhasUf.forEach(([, t]) => { resto.enviados -= t.enviados; resto.positivacao -= t.positivacao; resto.venda -= t.venda; });
+    // registros digitados e campanhas ainda calculando nao tem estado: entram numa linha propria para o total bater
+    if(resto.enviados > 0 || resto.positivacao > 0 || resto.venda > 0.5) linhasUf.push(['Sem estado', resto]);
+    const ufRow = (label, t, isTotal) => `
       <tr${isTotal ? ' class="total"' : ''}>
-        <td>${isTotal ? '<span class="tag tag-canal">Total</span>' : `<span class="tag tag-canal" data-canal="${esc(label)}">${esc(label)}</span>`}</td>
-        <td>${fmtInt(t.count)}</td>
+        <td><span class="tag tag-canal">${esc(label)}</span></td>
         <td>${fmtInt(t.enviados)}</td>
-        <td>${fmtPct(t.abertura)}</td>
         <td>${fmtInt(t.positivacao)}</td>
-        <td>${fmtMoney(t.custo)}</td>
-        <td>${fmtMoney(t.venda)}${isTotal ? '' : `<span class="share" aria-hidden="true"><i style="width:${cur.venda > 0 ? ((t.venda / cur.venda) * 100).toFixed(1) : 0}%"></i></span>`}</td>
-        <td class="roi-cell${t.roi != null && t.roi < 0 ? ' bad' : ''}">${t.roi == null ? '—' : fmtRoi(t.roi)}</td>
+        <td>${fmtMoney(t.venda)}${isTotal ? '' : `<span class="share" aria-hidden="true"><i style="width:${cur.venda > 0 ? Math.max(0, (t.venda / cur.venda) * 100).toFixed(1) : 0}%"></i></span>`}</td>
       </tr>`;
-    $('month-channels').innerHTML = canais.map(c => rowHtml(c, aggregate(entries.filter(d => d.data.canal === c).map(d => d.data)), false)).join('') +
-      (canais.length > 1 ? rowHtml('Total', cur, true) : '');
+    $('month-channels').innerHTML = linhasUf.map(([k, t]) => ufRow(k, t, false)).join('') + (linhasUf.length > 1 ? ufRow('Total', cur, true) : '');
 
     const best = (score) => entries.reduce((acc, d) => {
       const s = score(d.data);
@@ -1987,14 +2224,14 @@
     }, null);
     const picks = [
       ['Maior venda', best(c => Number(c.vendaGerada) || 0), (d) => fmtMoney(computeMetrics(d).vendaGerada)],
-      ['Maior abertura', best(c => computeMetrics(c).enviados > 0 ? computeMetrics(c).pctAbriu : null), (d) => fmtPct(computeMetrics(d).pctAbriu)],
+      ['Maior interação', best(c => computeMetrics(c).enviados > 0 ? computeMetrics(c).pctAbriu : null), (d) => fmtPct(computeMetrics(d).pctAbriu)],
       ['Maior positivação', best(c => Number(c.positivacao) || 0), (d) => `${fmtInt(computeMetrics(d).positivacao)} clientes`],
       ['Melhor ROI', best(c => { const m = computeMetrics(c); return m.custoDisparo > 0 ? (m.vendaGerada - m.custoDisparo) / m.custoDisparo : null; }),
         (d) => { const m = computeMetrics(d); return fmtRoi(((m.vendaGerada - m.custoDisparo) / m.custoDisparo) * 100); }],
     ].filter(([, pick]) => pick);
     $('month-highlights').innerHTML = picks.length
       ? picks.map(([label, pick, val]) => `
-        <button type="button" class="highlight" data-goto="${esc(pick.d.id)}" title="Ver o disparo na lista">
+        <button type="button" class="highlight" data-goto="${esc(pick.d.id)}" title="Ver a campanha na lista">
           <span class="hl-label">${label}</span>
           <span class="hl-name">${esc(pick.d.data.nome || 'Sem nome')}</span>
           <span class="hl-value">${val(pick.d.data)}</span>
@@ -2018,11 +2255,11 @@
 
   function applyFilters(items){
     const canal = $('filter-canal').value;
-    const dataDisparo = $('filter-data').value;
+    const dia = $('filter-data').value;
     const term = searchTerm();
     return items.filter(({ data }) => {
       if(canal && data.canal !== canal) return false;
-      if(dataDisparo && data.data !== dataDisparo) return false;
+      if(dia && !((data.inicio || data.data || '') <= dia && dia <= (data.vigencia || data.data || ''))) return false;
       if(term && !fold(data.nome).includes(term) && !fold(data.cluster).includes(term)) return false;
       return true;
     });
@@ -2042,16 +2279,16 @@
     const pctPos = enviados > 0 ? (positivacao / enviados) * 100 : 0;
 
     setText($('sum-count'), fmtInt(docs.length));
-    $('sum-count-sub').textContent = mode === 'selected' ? 'selecionados para comparação' : mode === 'filtered' ? 'no filtro aplicado' : 'registrados';
+    $('sum-count-sub').textContent = mode === 'selected' ? 'selecionadas para comparação' : mode === 'filtered' ? 'no filtro aplicado' : 'no radar';
     setText($('sum-enviados'), fmtInt(enviados));
     setText($('sum-abertura'), fmtPct(abertura));
-    $('sum-abertura-sub').textContent = `${fmtInt(abriram)} ${abriram === 1 ? 'abertura' : 'aberturas'}`;
+    $('sum-abertura-sub').textContent = `${fmtInt(abriram)} leram ou responderam`;
     setText($('sum-positivacao'), fmtInt(positivacao));
-    $('sum-positivacao-sub').textContent = `${fmtPct(pctPos)} dos enviados`;
+    $('sum-positivacao-sub').textContent = 'clientes que compraram na Web';
     $('kpis').classList.toggle('is-scoped', mode !== 'all');
 
     const scope = $('roi-scope');
-    scope.textContent = mode === 'selected' ? `${docs.length} selecionado${docs.length === 1 ? '' : 's'}` : mode === 'filtered' ? 'Filtro aplicado' : 'Todos os disparos';
+    scope.textContent = mode === 'selected' ? `${docs.length} selecionada${docs.length === 1 ? '' : 's'}` : mode === 'filtered' ? 'Filtro aplicado' : 'Todas as campanhas';
     scope.classList.toggle('is-scoped', mode !== 'all');
 
     setText($('roi-custo'), fmtMoney(custoDisparo));
@@ -2063,12 +2300,12 @@
       setText(roiPct, (roi >= 0 ? '+' : '−') + Math.abs(Math.round(roi)).toLocaleString('pt-BR') + '%');
       roiPct.classList.toggle('bad', roi < 0);
       $('roi-multiplo').textContent = `cada R$ 1 investido virou R$ ${multiplo.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      $('roi-explicacao').textContent = `Custou ${fmtMoney(custoDisparo)} para enviar a ${fmtInt(enviados)} clientes, e isso gerou ${fmtMoney(vendaGerada)} em venda.`;
+      $('roi-explicacao').textContent = `Custou ${fmtMoney(custoDisparo)} para mandar ${fmtInt(enviados)} mensagens, e quem recebeu comprou ${fmtMoney(vendaGerada)} na Web.`;
     }else{
       setText(roiPct, '—');
       roiPct.classList.remove('bad');
       $('roi-multiplo').textContent = '(venda − custo) ÷ custo';
-      $('roi-explicacao').textContent = 'Preencha um disparo para ver o retorno sobre o investimento.';
+      $('roi-explicacao').textContent = 'Ainda não há envios no período.';
     }
   }
 
@@ -2080,15 +2317,15 @@
     }
     banner.hidden = false;
     $('selection-text').innerHTML =
-      `<span class="sel-icon" aria-hidden="true">${ICON.check}</span><strong>${selectedCount}</strong> de ${totalCount} disparo${totalCount === 1 ? '' : 's'} selecionado${selectedCount === 1 ? '' : 's'} — os indicadores mostram apenas a seleção.`;
+      `<span class="sel-icon" aria-hidden="true">${ICON.check}</span><strong>${selectedCount}</strong> de ${totalCount} campanha${totalCount === 1 ? '' : 's'} selecionada${selectedCount === 1 ? '' : 's'}. Os indicadores mostram só a seleção.`;
   }
 
   function renderToolbar(shown){
     const total = latestDocs.length;
     const active = filtersActive();
     $('results-count').innerHTML = active
-      ? `<strong>${fmtInt(shown)}</strong> de ${fmtInt(total)} disparos`
-      : `<strong>${fmtInt(total)}</strong> disparo${total === 1 ? '' : 's'}`;
+      ? `<strong>${fmtInt(shown)}</strong> de ${fmtInt(total)} campanhas`
+      : `<strong>${fmtInt(total)}</strong> campanha${total === 1 ? '' : 's'}`;
     $('filter-clear').disabled = !active;
     $('filter-canal').classList.toggle('has-value', Boolean($('filter-canal').value));
     $('filter-data').classList.toggle('has-value', Boolean($('filter-data').value));
@@ -2174,22 +2411,26 @@
     const label = $('sync-label');
     pill.classList.toggle('is-error', state === 'error');
     if(state === 'ok'){
-      const now = new Date();
-      label.textContent = `Atualizado às ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    }else if(state === 'error'){
-      label.textContent = 'Falha ao sincronizar';
+      const g = v2.geradoEm ? new Date(v2.geradoEm) : new Date();
+      const hora = `${String(g.getHours()).padStart(2, '0')}:${String(g.getMinutes()).padStart(2, '0')}`;
+      label.textContent = `Calculado às ${hora}` + (v2.vendaAte ? ` · venda até ${fmtDM(v2.vendaAte)}` : '');
+      pill.title = `Números calculados às ${hora}. O BI traz a venda até ${fmtDate(v2.vendaAte)} (dados do dia anterior).`;
+      return;
     }
+    if(state === 'error') label.textContent = 'Falha ao sincronizar';
     pill.title = label.textContent;
   }
 
   async function loadCampanhas({ force = false } = {}){
     try{
-      const res = await fetch('/api/campanhas', { cache: 'no-store' });
+      const res = await fetch('/api/v2', { cache: 'no-store' });
       if(!res.ok) throw new Error('HTTP ' + res.status);
-      $('data-notice').hidden = res.headers.get('x-radar-migration') !== 'pending';
-      lastRaw = await res.json();
+      $('data-notice').hidden = true;
+      v2 = await res.json();
+      lastRaw = v2.campanhas || [];
       loaded = true;
       applyData(force);
+      renderInbox(force);
       setSync('ok');
     }catch(err){
       console.error(err);
@@ -2199,7 +2440,7 @@
         container.setAttribute('aria-busy', 'false');
         container.innerHTML = `
           <div class="empty-state">
-            <strong>Não foi possível carregar os disparos</strong>
+            <strong>Não foi possível carregar as campanhas</strong>
             <span>Verifique a conexão e tente novamente.</span>
             <button type="button" class="btn btn-ghost" data-action="retry">Tentar novamente</button>
           </div>`;
@@ -2230,22 +2471,23 @@
     const card = btn.closest('.card');
     btn.disabled = true;
     try{
-      const res = await fetch('/api/campanhas/' + encodeURIComponent(id), { method: 'DELETE' });
+      const res = await fetch('/api/v2/campanhas/' + encodeURIComponent(id), { method: 'DELETE' });
       if(!res.ok) throw new Error('HTTP ' + res.status);
       pending.set(id, { doc: null, expires: Date.now() + PENDING_TTL_MS });
       selectedIds.delete(id);
+      expandedIds.delete(id);
       if(editingId === id) closeForm();
       if(card && !reduceMotion){
         card.classList.add('is-removing');
         await wait(240);
       }
-      applyData(true);
-      toast('Disparo removido.');
+      await loadCampanhas({ force: true });
+      toast('Campanha removida. Os disparos dela voltaram para a caixa de disparos novos.');
     }catch(err){
       console.error(err);
       btn.disabled = false;
       resetRemoveBtn(btn);
-      toast('Não foi possível remover o disparo. Tente novamente.', 'error');
+      toast('Não foi possível remover a campanha. Tente novamente.', 'error');
     }
   }
 
@@ -2254,7 +2496,7 @@
   function setToggleBtn(open){
     const btn = $('toggle-form-btn');
     btn.className = 'btn ' + (open ? 'btn-ghost' : 'btn-primary');
-    btn.innerHTML = open ? `${ICON.x}<span>Fechar</span>` : `${ICON.plus}<span>Registrar<span class="label-extra"> disparo</span></span>`;
+    btn.innerHTML = open ? `${ICON.x}<span>Fechar</span>` : `${ICON.plus}<span>Nova<span class="label-extra"> campanha</span></span>`;
     btn.setAttribute('aria-expanded', String(open));
   }
 
@@ -2263,34 +2505,12 @@
   }
 
   function fillForm(data){
-    document.querySelectorAll('[data-metrica]').forEach(el => { const v = data.metricas && data.metricas[el.dataset.metrica]; el.value = v ?? ''; });
     $('f-nome').value = data.nome || '';
-    $('f-canal').value = data.canal || '';
-    $('f-data').value = data.data || '';
-    $('f-vigencia').value = data.vigencia || '';
-    $('f-estado').value = data.estado || '';
-    $('f-cluster').value = data.cluster || '';
-    $('f-enviados').value = data.enviados ?? '';
-    $('f-abriram').value = data.abriram ?? '';
-    $('f-venda').value = data.vendaGerada ?? '';
-    $('f-positivacao').value = data.positivacao ?? '';
+    $('f-inicio').value = data.inicio || data.data || '';
+    $('f-fim').value = data.vigencia || '';
   }
 
-  function updateFormPreview(){
-    const canal = $('f-canal').value;
-    const enviados = Number($('f-enviados').value) || 0;
-    const abriram = Number($('f-abriram').value) || 0;
-    const venda = Number($('f-venda').value) || 0;
-    const custo = (CUSTO_POR_CANAL[canal] ?? 0) * enviados;
-    $('fp-custo').textContent = canal && enviados ? fmtMoney(custo) : '—';
-    $('fp-abertura').textContent = enviados ? fmtPct((abriram / enviados) * 100) : '—';
-    if(custo > 0 && $('f-venda').value !== ''){
-      const roi = ((venda - custo) / custo) * 100;
-      $('fp-roi').textContent = (roi >= 0 ? '+' : '−') + Math.abs(Math.round(roi)).toLocaleString('pt-BR') + '%';
-    }else{
-      $('fp-roi').textContent = '—';
-    }
-  }
+  function updateFormPreview(){}
 
   function setFileTitle(text){
     $('file-drop-title').textContent = text || 'Escolher imagem ou arrastar para cá';
@@ -2362,29 +2582,38 @@
     const card = $('form-card');
     card.hidden = false;
     setToggleBtn(true);
-    $('panel-form-title').textContent = mode === 'edit' ? 'Editar disparo' : 'Registrar disparo';
-    setSubmitLabel(mode === 'edit' ? 'Salvar alterações' : 'Adicionar disparo');
-    updateFormPreview();
+    $('panel-form-title').textContent = mode === 'edit' ? 'Editar campanha' : 'Nova campanha';
+    setSubmitLabel(mode === 'edit' ? 'Salvar alterações' : 'Criar campanha');
+    renderFormDisparos();
     card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     setTimeout(() => $('f-nome').focus({ preventScroll: true }), reduceMotion ? 0 : 200);
   }
 
-  function openNewForm(){
+  function openNewForm(preKeys){
     $('campaign-form').reset();
     editingId = null;
     clearInvalid();
     resetImageState();
+    formMostrarOutros = false;
+    formDisparos = new Set(Array.isArray(preKeys) ? preKeys : []);
+    const ds = [...formDisparos].map(acharDisparo).filter(Boolean).sort((a, b) => (a.data || '').localeCompare(b.data || ''));
+    if(ds.length){
+      $('f-nome').value = String(ds[0].nome || '').replace(/\s*·\s*\d{2}\/\d{2}$/, '');
+      $('f-inicio').value = ds[0].data;
+      $('f-fim').value = ds[ds.length - 1].data;
+    }
     openForm('new');
   }
 
   function closeForm(){
     $('campaign-form').reset();
     editingId = null;
+    formDisparos = new Set();
+    formMostrarOutros = false;
     clearInvalid();
     resetImageState();
     $('form-card').hidden = true;
     setToggleBtn(false);
-    updateFormPreview();
   }
 
   function startEdit(id){
@@ -2393,14 +2622,11 @@
     clearInvalid();
     editingId = id;
     fillForm(entry.data);
+    formDisparos = new Set((entry.data.disparos || []).map(d => d.chave));
+    formMostrarOutros = false;
     pendingImageFile = null;
     $('f-imagem').value = '';
     setFileTitle('');
-    resetPlanilhaState();
-    if(entry.data.planilhaId){
-      currentPlanilha = { id: entry.data.planilhaId, nome: entry.data.planilhaNome, linhas: entry.data.planilhaLinhas || 0 };
-      showPlanilhaInfo(currentPlanilha.nome, currentPlanilha.linhas);
-    }
     if(entry.data.imagemId){
       currentImagemId = entry.data.imagemId;
       showImagePreview('/api/imagens/' + entry.data.imagemId);
@@ -2415,58 +2641,19 @@
     e.preventDefault();
     clearInvalid();
     const btn = $('submit-btn');
-    const val = id => $(id).value.trim();
-    const nome = val('f-nome');
-    const canal = $('f-canal').value;
-    const data = $('f-data').value;
-    const vigencia = $('f-vigencia').value;
-    const estado = val('f-estado');
-    const cluster = val('f-cluster');
-    const numericIds = ['f-enviados', 'f-abriram', 'f-venda', 'f-positivacao'];
-
-    const required = [['f-nome', nome], ['f-canal', canal], ['f-estado', estado], ['f-cluster', cluster], ['f-data', data], ['f-vigencia', vigencia]];
-    const missing = required.find(([, v]) => !v) || numericIds.map(id => [id, $(id).value]).find(([, v]) => v === '');
-    if(missing){
-      showFieldError($(missing[0]), 'Preencha todos os campos obrigatórios.');
-      return;
-    }
-    const enviados = Number($('f-enviados').value);
-    const abriram = Number($('f-abriram').value);
-    const vendaGerada = Number($('f-venda').value);
-    const positivacao = Number($('f-positivacao').value);
-    if([enviados, abriram, vendaGerada, positivacao].some(n => !Number.isFinite(n) || n < 0)){
-      showFieldError($(numericIds.find(id => !(Number($(id).value) >= 0))), 'Os valores não podem ser negativos.');
-      return;
-    }
-    if(abriram > enviados){
-      showFieldError($('f-abriram'), '"Abriram" não pode ser maior que "Enviados".');
-      return;
-    }
-    if(positivacao > enviados){
-      showFieldError($('f-positivacao'), '"Positivação" não pode ser maior que "Enviados".');
-      return;
-    }
+    const nome = $('f-nome').value.trim();
+    const inicio = $('f-inicio').value;
+    const fim = $('f-fim').value;
+    if(!nome){ showFieldError($('f-nome'), 'Dê um nome para a campanha.'); return; }
+    if(!inicio){ showFieldError($('f-inicio'), 'Informe o dia em que a vigência começa.'); return; }
+    if(!fim){ showFieldError($('f-fim'), 'Informe o dia em que a vigência termina.'); return; }
+    if(fim < inicio){ showFieldError($('f-fim'), 'O fim da vigência não pode ser antes do início.'); return; }
+    if(!formDisparos.size){ showFieldError(null, 'Marque pelo menos um disparo desta campanha.'); return; }
 
     const wasEditing = Boolean(editingId);
     btn.disabled = true;
     btn.classList.add('is-loading');
     try{
-      let planilha = currentPlanilha ? { planilhaId: currentPlanilha.id, planilhaNome: currentPlanilha.nome, planilhaLinhas: currentPlanilha.linhas } : { planilhaId: null };
-      if(pendingPlanilha){
-        setSubmitLabel('Enviando planilha…');
-        const plRes = await fetch('/api/planilhas', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ headers: pendingPlanilha.headers, rows: pendingPlanilha.rows }),
-        });
-        if(!plRes.ok){
-          const plErr = await plRes.json().catch(() => ({}));
-          throw new Error(plErr.error || ('HTTP ' + plRes.status));
-        }
-        const pl = await plRes.json();
-        planilhaCache.set(pl.id, { headers: pendingPlanilha.headers, rows: pendingPlanilha.rows });
-        planilha = { planilhaId: pl.id, planilhaNome: pendingPlanilha.nome, planilhaLinhas: pl.linhas };
-      }
       let imagemId = currentImagemId;
       if(pendingImageFile){
         setSubmitLabel('Enviando imagem…');
@@ -2481,28 +2668,18 @@
         }
         imagemId = (await upRes.json()).id;
       }
-
       setSubmitLabel('Salvando…');
-      const url = wasEditing ? '/api/campanhas/' + encodeURIComponent(editingId) : '/api/campanhas';
-      const res = await fetch(url, {
-        method: wasEditing ? 'PUT' : 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ nome, canal, data, vigencia, estado, cluster, enviados, abriram, vendaGerada, positivacao, imagemId, ...planilha, metricas: Object.fromEntries([...document.querySelectorAll('[data-metrica]')].filter(el => el.value !== '').map(el => [el.dataset.metrica, Number(el.value)])) }),
-      });
-      if(!res.ok){
-        const errBody = await res.json().catch(() => ({}));
-        throw new Error(errBody.error || ('HTTP ' + res.status));
-      }
-      const saved = await res.json();
-      pending.set(saved.id, { doc: saved, expires: Date.now() + PENDING_TTL_MS });
+      const chaves = [...formDisparos];
+      const saved = await salvarCampanha(wasEditing ? editingId : null, { nome, inicio, fim, imagemId, disparos: chaves });
+      chaves.forEach(k => inboxSel.delete(k));
       closeForm();
-      applyData(true);
+      await loadCampanhas({ force: true });
       flashCard(saved.id);
-      toast(wasEditing ? 'Alterações salvas.' : 'Disparo registrado.');
+      toast(wasEditing ? 'Alterações salvas. A venda completa entra em até 15 minutos.' : 'Campanha criada. A venda completa entra em até 15 minutos.');
     }catch(err){
       console.error(err);
       showFieldError(null, 'Não foi possível salvar: ' + (err && err.message ? err.message : err));
-      setSubmitLabel(wasEditing ? 'Salvar alterações' : 'Adicionar disparo');
+      setSubmitLabel(wasEditing ? 'Salvar alterações' : 'Criar campanha');
     }finally{
       btn.disabled = false;
       btn.classList.remove('is-loading');
@@ -2539,6 +2716,8 @@
 
     const cards = $('cards');
     cards.addEventListener('click', (e) => {
+      const baixar = e.target.closest('[data-baixar]');
+      if(baixar){ baixarPlanilha(baixar.getAttribute('data-baixar'), baixar); return; }
       const edit = e.target.closest('[data-edit]');
       if(edit){ startEdit(edit.getAttribute('data-edit')); return; }
       const remove = e.target.closest('[data-remove]');
@@ -2645,6 +2824,38 @@
       if(btn) goToCard(btn.getAttribute('data-goto'));
     });
 
+    $('inbox').addEventListener('click', (e) => {
+      const sug = e.target.closest('[data-sugestao]');
+      if(sug){ adicionarACampanha([sug.dataset.sugestao], sug.dataset.campanha, sug); return; }
+      const rec = e.target.closest('[data-recuperar]');
+      if(rec){ marcarIgnorado([rec.dataset.recuperar], false, rec); return; }
+      if(e.target.closest('button, select, input, summary, a, label')) return;
+      const row = e.target.closest('#inbox-list .ib-row');
+      const cb = row && row.querySelector('.ib-check');
+      if(cb){ cb.checked = !cb.checked; cb.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+    $('inbox').addEventListener('change', (e) => {
+      const cb = e.target.closest('.ib-check');
+      if(!cb) return;
+      if(cb.checked) inboxSel.add(cb.value); else inboxSel.delete(cb.value);
+      updateInboxActions();
+    });
+    $('inbox-nova').addEventListener('click', () => openNewForm([...inboxSel]));
+    $('inbox-adicionar').addEventListener('click', (e) => adicionarACampanha([...inboxSel], $('inbox-campanha').value, e.currentTarget));
+    $('inbox-ignorar').addEventListener('click', (e) => marcarIgnorado([...inboxSel], true, e.currentTarget));
+
+    $('f-disparos').addEventListener('change', (e) => {
+      const cb = e.target.closest('input[type="checkbox"]');
+      if(!cb) return;
+      if(cb.checked){ formDisparos.add(cb.value); ajustarVigencia(cb.value); }
+      else formDisparos.delete(cb.value);
+    });
+    $('f-disparos').addEventListener('click', (e) => {
+      if(!e.target.closest('#f-disparos-outros')) return;
+      formMostrarOutros = !formMostrarOutros;
+      renderFormDisparos();
+    });
+
     const form = $('campaign-form');
     form.addEventListener('submit', submitForm);
     form.addEventListener('input', (e) => {
@@ -2668,15 +2879,6 @@
       e.preventDefault();
       handleImageFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
     });
-    $('f-planilha').addEventListener('change', (e) => handlePlanilhaFile(e.target.files && e.target.files[0]));
-    const plDrop = $('planilha-drop');
-    ['dragenter', 'dragover'].forEach(type => plDrop.addEventListener(type, (e) => { e.preventDefault(); plDrop.classList.add('is-drag'); }));
-    ['dragleave', 'dragend', 'drop'].forEach(type => plDrop.addEventListener(type, () => plDrop.classList.remove('is-drag')));
-    plDrop.addEventListener('drop', (e) => {
-      e.preventDefault();
-      handlePlanilhaFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
-    });
-    $('planilha-remove-btn').addEventListener('click', resetPlanilhaState);
 
     $('imagem-remove-btn').addEventListener('click', () => {
       currentImagemId = null;
