@@ -353,7 +353,7 @@ function campanhaDoCorpo(body, dados, manuais) {
 
 async function handleV2(request, env, url) {
   const parts = url.pathname.split('/').filter(Boolean); // ['api','v2', recurso, id]
-  const recurso = parts[2] || '';
+  let recurso = parts[2] || '';
   const id = parts[3];
 
   if (request.method === 'GET' && !recurso) {
@@ -365,6 +365,8 @@ async function handleV2(request, env, url) {
   if (request.method !== 'DELETE') {
     try { body = await request.json(); } catch { return json({ error: 'JSON inválido' }, 400); }
   }
+  // 09/12/2026: o proxy do Superset so repassa api/campanhas; o "nao e promocao" chega por la com acao: 'ignorar'
+  if (recurso === 'campanhas' && request.method === 'POST' && !id && body && body.acao === 'ignorar') recurso = 'ignorar';
   const config = await lerConfig(env);
   config.campanhas = config.campanhas || [];
   config.ignorados = config.ignorados || [];
