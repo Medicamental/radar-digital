@@ -351,6 +351,20 @@ function campanhaDoCorpo(body, dados, manuais) {
   return { campanha: { nome, inicio, fim, disparos, imagemId: body.imagemId ? String(body.imagemId) : null } };
 }
 
+// 11/12/2026 (pedido do Eduardo): codigos dos produtos da promocao, por estado do cliente ('*' = todos os estados).
+// Vem por PUT /api/v2/campanhas/<id> com acao: 'produtos' (o proxy do Superset so repassa api/campanhas/<id>).
+function limparProdutos(entrada) {
+  const out = {};
+  if (!entrada || typeof entrada !== 'object') return out;
+  for (const [k0, lista] of Object.entries(entrada)) {
+    const k = String(k0).trim().toUpperCase();
+    if (k !== '*' && !/^[A-Z]{2}$/.test(k)) continue;
+    const cods = [...new Set((Array.isArray(lista) ? lista : String(lista || '').split(/[^0-9]+/)).map(x => String(x).trim()).filter(x => /^[0-9]{1,8}$/.test(x)))].slice(0, 600);
+    if (cods.length) out[k] = cods;
+  }
+  return out;
+}
+
 async function handleV2(request, env, url) {
   const parts = url.pathname.split('/').filter(Boolean); // ['api','v2', recurso, id]
   let recurso = parts[2] || '';
@@ -378,6 +392,14 @@ async function handleV2(request, env, url) {
   };
   const salvar = async () => { config.atualizadoEm = agora; await env.CAMPANHAS.put(V2_CONFIG, JSON.stringify(config)); };
 
+  if (recurso === 'campanhas' && request.method === 'PUT' && id && body && body.acao === 'produtos') {
+    const atual = config.campanhas.find(c => c.id === id);
+    if (!atual) return json({ error: 'Campanha n\u00e3o encontrada' }, 404);
+    atual.produtos = limparProdutos(body.produtos);
+    atual.atualizadoEm = agora;
+    await salvar();
+    return json({ id, produtos: atual.produtos });
+  }
   if (recurso === 'campanhas' && (request.method === 'POST' || request.method === 'PUT')) {
     const dados = await env.CAMPANHAS.get(V2_DADOS, 'json');
     const { campanha, error } = campanhaDoCorpo(body, dados, config.manuais || {});
